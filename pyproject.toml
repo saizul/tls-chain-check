@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tls-chain-check"
+version = "0.1.0"
+description = "Explain 'unable to get local issuer certificate' and other TLS verification errors: shows the certificate chain a server really sends, names the fault and prints the fix."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Saizul Amin" }]
+keywords = ["tls", "ssl", "certificate", "certificate-chain", "unable-to-get-local-issuer-certificate", "intermediate-certificate", "x509", "https", "sni", "troubleshooting"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Environment :: Console",
+    "Topic :: Security :: Cryptography",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.10", "build>=1.0"]
+
+[project.urls]
+Homepage = "https://github.com/saizul/tls-chain-check"
+Issues = "https://github.com/saizul/tls-chain-check/issues"
+Changelog = "https://github.com/saizul/tls-chain-check/blob/main/CHANGELOG.md"
+Author = "https://saizul.com/"
+
+[project.scripts]
+tls-chain-check = "tls_chain_check.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tls_chain_check = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "S"]
+ignore = ["S101", "S603", "S607", "S310", "RUF001"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S103", "S104", "S105", "S106", "S108", "B023", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["tls_chain_check", "conftest"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/tls_chain_check"]
