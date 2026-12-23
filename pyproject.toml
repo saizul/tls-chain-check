@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tls-chain-check"
-version = "0.1.0"
+version = "0.1.1"
 description = "Explain 'unable to get local issuer certificate' and other TLS verification errors: shows the certificate chain a server really sends, names the fault and prints the fix."
 readme = "README.md"
 requires-python = ">=3.10"

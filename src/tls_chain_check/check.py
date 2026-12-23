@@ -332,12 +332,13 @@ def sni_note(r: Report, timeout: float) -> None:
 
 def handshake_failed(r: Report, exc: Exception) -> Report:
     text = str(exc)
+    flat = text.upper().replace("_", " ")  # the wording depends on the Python and OpenSSL versions
     r.kind, r.verdict = "handshake", f"No TLS connection: {text}"
     if isinstance(exc, ssl.SSLError):
-        if "WRONG_VERSION_NUMBER" in text or "RECORD_LAYER_FAILURE" in text:
+        if "WRONG VERSION NUMBER" in flat or "RECORD LAYER FAILURE" in flat:
             r.verdict = f"Port {r.port} does not speak TLS (plain HTTP, or a STARTTLS service)."
             r.fixes.append(Fix("Check the port", "HTTPS is normally 443.", ["grep -rn 'listen.*443' /etc/nginx/"]))
-        elif "ALERT" in text.upper() or "UNRECOGNIZED_NAME" in text:
+        elif "ALERT" in flat or "UNRECOGNIZED NAME" in flat:
             r.verdict = f"The server refused the handshake for the name {r.host}: {text}"
             r.fixes.append(
                 Fix(

@@ -55,7 +55,7 @@ Exit codes: `0` the chain is fine, `1` a problem was found, `2` bad arguments or
 
 ```text
 $ tls-chain-check incomplete-chain.badssl.com --complete chain.pem
-tls-chain-check 0.1.0: incomplete-chain.badssl.com port 443 (TLSv1.2)
+tls-chain-check 0.1.1: incomplete-chain.badssl.com port 443 (TLSv1.2)
 
 Sent by the server: 1 certificate
   0  CN=*.badssl.com  [site]
